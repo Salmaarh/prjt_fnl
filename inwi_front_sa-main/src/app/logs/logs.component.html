@@ -1,0 +1,101 @@
+ <!-- This will display your sidebar -->
+<router-outlet></router-outlet> <!-- Your page content -->
+<div class="logs-container">
+  <h2>Journal des Logs</h2>
+
+  <table class="logs-table">
+    <thead>
+      <tr>
+        <th>Date & Heure</th>
+        <th>Niveau</th>
+        <th>Message</th>
+        <th>Source</th>
+        <th>Utilisateur</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let log of logs">
+        <td>{{ log.timestamp | date:'short' }}</td>
+        <td [ngClass]="log.level.toLowerCase()">{{ log.level }}</td>
+        <td>{{ log.message }}</td>
+        <td>{{ log.source || '-' }}</td>
+        <td>{{ log.user || '-' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<style>
+    .logs-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px 25px;
+  background-color: #f7f9fc;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.logs-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #222;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.logs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.logs-table thead tr {
+  background-color: #34495e;
+  color: #ecf0f1;
+  text-transform: uppercase;
+}
+
+.logs-table th, .logs-table td {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.logs-table tbody tr:nth-child(even) {
+  background-color: #f0f3f7;
+}
+
+.logs-table tbody tr:hover {
+  background-color: #d1e0ff;
+  cursor: pointer;
+}
+
+/* Styles par niveau de log */
+.debug {
+  color: #6c757d; /* gris */
+  font-weight: 500;
+}
+
+.info {
+  color: #3498db; /* bleu */
+  font-weight: 600;
+}
+
+.warn {
+  color: #f39c12; /* orange */
+  font-weight: 700;
+}
+
+.error {
+  color: #e74c3c; /* rouge */
+  font-weight: 700;
+}
+
+.fatal {
+  color: #c0392b; /* rouge foncé */
+  font-weight: 800;
+  background-color: #fceae9;
+}
+
+</style>

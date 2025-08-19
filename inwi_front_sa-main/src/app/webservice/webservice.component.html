@@ -1,0 +1,100 @@
+<div class="layout">
+
+  <main class="webservice-container">
+    <h2>🔧 Gestion des Web Services</h2>
+
+    <!-- Upload fichier -->
+    <input type="file" (change)="onFileUpload($event)" />
+
+    <!-- Sélection groupée -->
+    <div class="selection-controls my-3">
+      <button class="btn btn-sm btn-outline-primary me-2" (click)="selectAll(true)">Tout sélectionner</button>
+      <button class="btn btn-sm btn-outline-secondary me-3" (click)="selectAll(false)">Tout désélectionner</button>
+      <span><strong>Sélectionnés :</strong> {{ getSelectedCount() }}</span>
+    </div>
+
+    <!-- Tableau des Web Services -->
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>✔</th>
+          <th>Nom du Web Service</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ws of webservices; let i = index">
+          <td><input type="checkbox" [checked]="ws.selected" (change)="onCheckboxChange(i, $event)" /></td>
+          <td>{{ ws.name }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Bouton d’ouverture modale -->
+    <button class="btn btn-primary mt-3" (click)="openModal(modal)">Exécuter les Web Services</button>
+
+    <!-- Template de la modal Bootstrap -->
+    <ng-template #modal let-modal>
+      <div class="modal-header">
+        <h5 class="modal-title">⚙️ Paramètres & Confirmation</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+      </div>
+      <div class="modal-body">
+        <p>Vous allez exécuter <strong>{{ getSelectedCount() }}</strong> Web Service(s) :</p>
+
+        <hr>
+
+        <!-- Champs dynamiques -->
+        <div class="form-group mb-2">
+          <label>Numéro :</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.numero" />
+        </div>
+
+        <div class="form-group mb-2">
+          <label>Balance :</label>
+          <input type="number" class="form-control" [(ngModel)]="formData.balance" />
+        </div>
+
+        <div class="form-group mb-2">
+          <label>Profil :</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.profil" />
+        </div>
+
+        <div class="form-group mb-2">
+          <label>Subproduct :</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.subproduct" />
+        </div>
+
+        <div class="form-group mb-2">
+          <label>Star :</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.star" />
+        </div>
+
+        <div class="form-group mb-2">
+          <label>Date Expiration Balance :</label>
+          <input type="date" class="form-control" [(ngModel)]="formData.dateExpBalance" />
+        </div>
+
+        <div class="form-group mb-2">
+          <label>Date Expiration Produit :</label>
+          <input type="date" class="form-control" [(ngModel)]="formData.dateExpProduct" />
+        </div>
+
+        <div class="form-group mb-2">
+          <label>Ancienneté Client :</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.ancienneteClient" />
+        </div>
+
+        <div class="form-group mb-2">
+          <label>Description :</label>
+          <textarea class="form-control" rows="2" [(ngModel)]="formData.description"></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="modal.dismiss()">Annuler</button>
+        <button class="btn btn-success" (click)="executeWebServices(modal)">Exécuter</button>
+      </div>
+    </ng-template>
+
+  </main>
+</div>

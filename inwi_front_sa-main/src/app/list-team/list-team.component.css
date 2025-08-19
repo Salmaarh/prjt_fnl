@@ -1,0 +1,291 @@
+/* ========== STRUCTURE GÉNÉRALE ========== */
+.luxury-dashboard {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fdfdfd;
+  padding: 2rem;
+  color: #333;
+}
+
+/* ========== CARTE ========= */
+.luxury-card {
+  background-color: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+/* ========== TITRE ========= */
+.luxury-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #d6008f;
+  margin-bottom: 1.5rem;
+  border-left: 6px solid #d6008f;
+  padding-left: 12px;
+}
+
+/* ========== FORMULAIRE (Ajout Membre) ========= */
+.luxury-input-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.luxury-input {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  flex: 1;
+  font-size: 1rem;
+  background-color: #fafafa;
+}
+
+.luxury-input:focus {
+  border-color: #d6008f;
+  outline: none;
+  background-color: #fff;
+}
+
+/* ========== TABLEAU DES MEMBRES (Reformaté en style tableau) ========== */
+.luxury-members-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.luxury-table-header,
+.luxury-table-body {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.luxury-table-header {
+  background-color: #d6008f;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.header-cell,
+.cell {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.luxury-table-row {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.luxury-table-row:hover {
+  background-color: #fdf1fa;
+}
+
+/* ========== TABLEAU DES ÉQUIPES ========== */
+.luxury-table-container {
+  overflow-x: auto;
+}
+
+.luxury-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.luxury-table thead {
+  background-color: #d6008f;
+  color: #fff;
+}
+
+.luxury-table th,
+.luxury-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.luxury-table-row-hover:hover {
+  background-color: #fdf1fa;
+}
+
+.luxury-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ========== BADGE RÔLE ========= */
+.luxury-badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: white;
+  background-color: #d6008f;
+}
+
+.luxury-badge.user {
+  background-color: #6c757d;
+}
+
+/* ========== TAGS DES MEMBRES ========== */
+.luxury-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.luxury-member-tag {
+  background-color: #f0c6e0;
+  color: #3a3a3a;
+  padding: 0.35rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+/* ========== BOUTONS ========= */
+.luxury-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.luxury-btn i {
+  font-size: 1rem;
+}
+
+.luxury-btn-primary {
+  background-color: #d6008f;
+  color: white;
+}
+
+.luxury-btn-primary:hover {
+  background-color: #b00074;
+}
+
+.warning {
+  background-color: #ffc107;
+  color: white;
+}
+
+.danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.success {
+  background-color: #198754;
+  color: white;
+}
+
+.cancel-btn {
+  background-color: #6c757d;
+  color: white;
+}
+
+/* ========== RECHERCHE ========= */
+.luxury-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.luxury-search {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #fafafa;
+  font-size: 1rem;
+}
+
+/* ========== MODAL ========= */
+.luxury-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  width: 100%;
+  height: 100%;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.luxury-modal-content {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.luxury-modal-header,
+.luxury-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.luxury-modal-header h3 {
+  color: #d6008f;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.4rem;
+  color: #999;
+  cursor: pointer;
+}
+
+/* ========== AUTRES ========= */
+.required {
+  color: red;
+}
+
+.luxury-no-data {
+  text-align: center;
+  padding: 1rem;
+  font-style: italic;
+  color: #777;
+}
+
+@keyframes fadeIn {
+  from {
+    transform: translateY(-15px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}

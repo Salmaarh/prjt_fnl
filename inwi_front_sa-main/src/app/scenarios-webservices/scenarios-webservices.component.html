@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestionnaire de Scénarios</title>
+  
+</head>
+<body>
+  <div class="scenario-wrapper">
+    <div class="scenario-card">
+      <h2>Gestionnaire de Scénarios</h2>
+      <button class="btn-add" onclick="scenarioManager.openModal()">+ Nouveau Scénario</button>
+    </div>
+    <div class="scenario-list">
+      <h3>Scénarios enregistrés</h3>
+      <div id="scenariosList"></div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="scenarioModal" class="luxury-modal-overlay hidden">
+    <div class="luxury-modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3>Créer un Scénario</h3>
+        <button onclick="scenarioManager.closeModal()">&times;</button>
+      </div>
+      <form id="modalScenarioForm">
+        <input class="input" id="modalScenarioName" placeholder="Nom du scénario" required />
+        <div id="modalStepsContainer"></div>
+        <div class="button-group">
+          <button type="button" class="btn-add" onclick="scenarioManager.addModalStep()">+ Ajouter étape</button>
+          <button type="submit" class="btn-submit">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Script unique -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      class ScenarioManager {
+        constructor() {
+          this.scenarios = JSON.parse(localStorage.getItem('scenarios') || '[]');
+          this.stepCounter = 0;
+          this.renderScenarios();
+          document.getElementById('modalScenarioForm').addEventListener('submit', e => this.handleModalSubmit(e));
+        }
+
+        openModal() {
+          document.getElementById('scenarioModal').classList.remove('hidden');
+          document.getElementById('modalScenarioName').value = '';
+          document.getElementById('modalStepsContainer').innerHTML = '';
+          this.stepCounter = 0;
+          this.addModalStep();
+        }
+
+        closeModal() {
+          document.getElementById('scenarioModal').classList.add('hidden');
+        }
+
+        addModalStep() {
+          const container = document.getElementById('modalStepsContainer');
+          const div = document.createElement('div');
+          div.className = 'step-row';
+          div.innerHTML = `
+            <select class="input" name="webService" required>
+              <option value="">-- Web Service --</option>
+              <option value="CreateSubscriber">CreateSubscriber</option>
+              <option value="DeleteSubscriber">DeleteSubscriber</option>
+              <option value="AdjustAccount">AdjustAccount</option>
+              <option value="ActiveFirst">ActiveFirst</option>
+              <option value="IntegrationEnq">IntegrationEnq</option>
+            </select>
+            <input class="input" type="text" name="msisdn" placeholder="MSISDN" required />
+            <input class="input" type="number" name="amount" placeholder="Montant" />
+            <button type="button" onclick="this.parentElement.remove()">X</button>
+          `;
+          container.appendChild(div);
+        }
+
+        handleModalSubmit(e) {
+          e.preventDefault();
+          const name = document.getElementById('modalScenarioName').value.trim();
+          const steps = Array.from(document.querySelectorAll('#modalStepsContainer .step-row')).map(row => ({
+            webService: row.querySelector('select[name="webService"]').value,
+            msisdn: row.querySelector('input[name="msisdn"]').value,
+            amount: row.querySelector('input[name="amount"]').value
+          })).filter(s => s.webService && s.msisdn);
+
+          if (!name || steps.length === 0) return alert("Complétez tous les champs requis.");
+
+          this.scenarios.push({ id: Date.now(), name, steps });
+          localStorage.setItem('scenarios', JSON.stringify(this.scenarios));
+          this.renderScenarios();
+          this.closeModal();
+        }
+
+        renderScenarios() {
+          const container = document.getElementById('scenariosList');
+          container.innerHTML = this.scenarios.length === 0
+            ? '<p>Aucun scénario</p>'
+            : this.scenarios.map(s => `
+              <div class="scenario-item">
+                <div><strong>${s.name}</strong> (${s.steps.length} étape(s))</div>
+                <div class="scenario-actions">
+                  <button class="btn-execute">Exécuter</button>
+                  <button class="btn-delete" onclick="scenarioManager.deleteScenario(${s.id})">Supprimer</button>
+                </div>
+              </div>
+            `).join('');
+        }
+
+        deleteScenario(id) {
+          this.scenarios = this.scenarios.filter(s => s.id !== id);
+          localStorage.setItem('scenarios', JSON.stringify(this.scenarios));
+          this.renderScenarios();
+        }
+      }
+
+      const scenarioManager = new ScenarioManager();
+      window.scenarioManager = scenarioManager;
+    });
+  </script>
+</body>
+</html>

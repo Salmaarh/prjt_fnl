@@ -1,0 +1,111 @@
+
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">Gestion des Scripts de Test</h2>
+
+  <div class="d-flex justify-content-between mb-3">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      placeholder="Rechercher un script..."
+      class="form-control w-50"
+      aria-label="Recherche de script"
+    />
+    <button class="btn btn-primary" (click)="openAddModal()">+ Nouveau Script</button>
+  </div>
+
+  <table class="table table-hover table-bordered shadow">
+    <thead class="table-dark text-center">
+      <tr>
+        <th scope="col">Nom</th>
+        <th scope="col">Description</th>
+        <th scope="col">Date Création</th>
+        <th scope="col">Actions</th>
+      </tr>
+    </thead>
+    <tbody class="text-center">
+      <tr *ngFor="let script of filteredScripts()">
+        <td>{{ script.name }}</td>
+        <td>{{ script.description }}</td>
+        <td>{{ script.createdAt | date: 'short' }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="editScript(script)">Modifier</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteScript(script)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal Bootstrap avec id -->
+<div
+  class="modal fade"
+  id="scriptModal"
+  tabindex="-1"
+  aria-labelledby="modalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <form (ngSubmit)="saveScript()" #scriptForm="ngForm" class="modal-content" novalidate>
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalLabel">
+          {{ editing ? 'Modifier' : 'Ajouter' }} un Script
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Fermer"
+        ></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="name" class="form-label">Nom du Script</label>
+          <input
+            id="name"
+            type="text"
+            [(ngModel)]="currentScript.name"
+            name="name"
+            class="form-control"
+            required
+            #name="ngModel"
+            [class.is-invalid]="name.invalid && (name.dirty || name.touched)"
+          />
+          <div class="invalid-feedback" *ngIf="name.invalid && (name.dirty || name.touched)">
+            Le nom du script est obligatoire.
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            id="description"
+            [(ngModel)]="currentScript.description"
+            name="description"
+            class="form-control"
+            required
+            #description="ngModel"
+            [class.is-invalid]="description.invalid && (description.dirty || description.touched)"
+          ></textarea>
+          <div class="invalid-feedback" *ngIf="description.invalid && (description.dirty || description.touched)">
+            La description est obligatoire.
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-bs-dismiss="modal"
+        >
+          Annuler
+        </button>
+        <button
+          type="submit"
+          class="btn btn-success"
+          [disabled]="!scriptForm.form.valid"
+        >
+          {{ editing ? 'Enregistrer' : 'Ajouter' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

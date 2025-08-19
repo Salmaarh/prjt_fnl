@@ -1,0 +1,211 @@
+<div class="luxury-dashboard">
+  <!-- 🧍 Tableau Membres -->
+  <div class="luxury-card">
+    <h2 class="luxury-title">👤 Gestion des Membres</h2>
+    
+    <!-- Loading indicator -->
+    <div *ngIf="isLoading" class="luxury-loading">
+      <i class="fas fa-spinner fa-spin"></i> Chargement...
+    </div>
+    
+    <!-- Add/Edit Member Form -->
+    <div class="luxury-input-group" *ngIf="!isLoading">
+      <input 
+        type="text" 
+        [(ngModel)]="newMemberFirstName" 
+        placeholder="Prénom" 
+        class="luxury-input"
+        [disabled]="isLoading" />
+      
+      <input 
+        type="text" 
+        [(ngModel)]="newMemberLastName" 
+        placeholder="Nom" 
+        class="luxury-input"
+        [disabled]="isLoading" />
+      
+      <input 
+        type="email" 
+        [(ngModel)]="newMemberEmail" 
+        placeholder="Email" 
+        class="luxury-input"
+        [disabled]="isLoading" />
+      
+      <input 
+        type="password" 
+        [(ngModel)]="newMemberPassword" 
+        [placeholder]="isEditing() ? 'Nouveau mot de passe (optionnel)' : 'Mot de passe'" 
+        class="luxury-input"
+        [disabled]="isLoading" />
+      
+      <select [(ngModel)]="newMemberRole" class="luxury-input" [disabled]="isLoading">
+        <option value="Admin">Admin</option>
+        <option value="User">User</option>
+      </select>
+      
+      <!-- Action buttons -->
+      <div class="luxury-btn-group" *ngIf="!isEditing()">
+        <button 
+          class="luxury-btn luxury-btn-primary" 
+          (click)="addMember()"
+          [disabled]="isLoading">
+          <i class="fas fa-plus-circle"></i> Ajouter
+        </button>
+      </div>
+      
+      <div class="luxury-btn-group" *ngIf="isEditing()">
+        <button 
+          class="luxury-btn luxury-btn-success" 
+          (click)="saveEditedMember()"
+          [disabled]="isLoading">
+          <i class="fas fa-save"></i> Enregistrer
+        </button>
+        <button 
+          class="luxury-btn luxury-btn-secondary" 
+          (click)="cancelEdit()"
+          [disabled]="isLoading">
+          <i class="fas fa-times"></i> Annuler
+        </button>
+      </div>
+    </div>
+    
+    <!-- Members Table -->
+    <table class="luxury-table" *ngIf="!isLoading">
+      <thead>
+        <tr>
+          <th>Prénom</th>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Rôle</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let member of teamMembers; let i = index" 
+            [class.editing-row]="editingIndex === i">
+          <td>{{ member.firstName }}</td>
+          <td>{{ member.lastName }}</td>
+          <td>{{ member.email }}</td>
+          <td>
+            <span class="luxury-badge" 
+                  [class.admin]="member.role === 'Admin'" 
+                  [class.user]="member.role === 'User'">
+              {{ member.role }}
+            </span>
+          </td>
+          <td>
+            <div class="luxury-action-buttons">
+             <button 
+  class="luxury-btn warning" 
+  (click)="editMember(member)" 
+  [disabled]="isLoading || isEditing()"
+  title="Modifier">
+  <i class="fas fa-edit"></i>
+</button>
+
+<!-- Delete button -->
+<button 
+  class="luxury-btn danger" 
+  (click)="deleteMember(member)" 
+  [disabled]="isLoading || isEditing()"
+  title="Supprimer">
+  <i class="fas fa-trash"></i>
+</button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="teamMembers.length === 0 && !isLoading">
+          <td colspan="5" class="luxury-no-data">
+            <i class="fas fa-info-circle"></i> Aucun membre enregistré
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- 👥 Tableau Équipes -->
+  <div class="luxury-card">
+    <h2 class="luxury-title">👥 Gestion des Équipes</h2>
+
+    <div class="luxury-action-bar">
+      <input type="text" [(ngModel)]="searchTerm" placeholder="Rechercher une équipe..." class="luxury-search" />
+      <button class="luxury-btn luxury-btn-primary" (click)="openAddModal()">
+        <i class="fas fa-plus-circle"></i> Nouvelle Équipe
+      </button>
+    </div>
+
+    <table class="luxury-table">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Description</th>
+          <th>Membres</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let equipe of filteredEquipes()">
+          <td>{{ equipe.name }}</td>
+          <td>{{ equipe.description }}</td>
+          <td>
+            <div class="luxury-members">
+              <span *ngFor="let m of equipe.members" class="luxury-member-tag">{{ m }}</span>
+            </div>
+          </td>
+          <td>
+            <button class="luxury-btn warning" (click)="editEquipe(equipe)">
+              <i class="fas fa-edit"></i> Modifier
+            </button>
+            <button class="luxury-btn danger" (click)="deleteEquipe(equipe)">
+              <i class="fas fa-trash"></i> Supprimer
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredEquipes().length === 0">
+          <td colspan="4" class="luxury-no-data">
+            <i class="fas fa-info-circle"></i> Aucune équipe trouvée
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 🧩 Modal d'ajout/modification d'équipe -->
+  <div class="luxury-modal" *ngIf="showModal">
+    <div class="luxury-modal-content">
+      <div class="luxury-modal-header">
+        <h3>{{ editing ? 'Modifier Équipe' : 'Nouvelle Équipe' }}</h3>
+        <button class="luxury-btn luxury-btn-icon close-btn" (click)="closeModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="luxury-modal-body">
+        <div class="luxury-form-group">
+          <label>Nom de l'équipe <span class="required">*</span></label>
+          <input type="text" [(ngModel)]="currentEquipe.name" class="luxury-input" required>
+        </div>
+
+        <div class="luxury-form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="currentEquipe.description" class="luxury-input" rows="3"></textarea>
+        </div>
+
+        <div class="luxury-form-group">
+          <label>Membres (séparés par des virgules)</label>
+          <input type="text" [(ngModel)]="membersInput" class="luxury-input"
+                 placeholder="Ex: Jean Dupont, Marie Martin">
+        </div>
+      </div>
+
+      <div class="luxury-modal-footer">
+        <button class="luxury-btn cancel-btn" (click)="closeModal()">
+          <i class="fas fa-times"></i> Annuler
+        </button>
+        <button class="luxury-btn success" (click)="saveEquipe()" [disabled]="!currentEquipe.name">
+          <i class="fas fa-check"></i> {{ editing ? 'Enregistrer' : 'Créer' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+

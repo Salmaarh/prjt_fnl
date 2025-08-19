@@ -1,0 +1,110 @@
+/* Police principale */
+body {
+  font-family: 'Poppins', sans-serif !important;
+  background: linear-gradient(135deg, #ea66b3 0%, #a24b8c 100%) !important;
+  color: #333;
+}
+
+/* Header INWI */
+.header {
+  background: white !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border-bottom: 3px solid #ea66b3;
+}
+
+.header .logo span {
+  color: #a24b8c;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.header .logo img {
+  height: 36px;
+  margin-right: 8px;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #ffffff !important;
+  border-right: 2px solid #f0c4de;
+}
+
+.sidebar .nav-link {
+  color: #5e3370;
+  font-weight: 500;
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.sidebar .nav-link:hover {
+  background: rgba(234, 102, 179, 0.1);
+  border-left: 4px solid #ea66b3;
+  color: #ea66b3;
+}
+
+.sidebar .nav-link.active {
+  background: #f8e9f2;
+  color: #a24b8c !important;
+  border-left: 4px solid #a24b8c;
+}
+
+/* Boutons INWI */
+.btn-inwi {
+  background: linear-gradient(135deg, #ea66b3, #a24b8c);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(234, 102, 179, 0.3);
+  transition: 0.3s ease;
+}
+
+.btn-inwi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(234, 102, 179, 0.4);
+}
+
+/* Tableau stylisé */
+.table th {
+  background: #a24b8c;
+  color: white;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #fbe9f3;
+}
+
+/* Notification & badge */
+.badge.bg-primary,
+.badge.bg-success,
+.badge.bg-danger {
+  background-color: #ea66b3 !important;
+}
+
+.dropdown-menu.notifications,
+.dropdown-menu.messages {
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Profil dropdown */
+.dropdown-menu.profile {
+  border-radius: 12px;
+}
+
+.dropdown-menu.profile li a:hover {
+  background: rgba(234, 102, 179, 0.1);
+  color: #a24b8c;
+}
+
+/* Bouton retour haut */
+.back-to-top {
+  background: #ea66b3;
+  color: white;
+  box-shadow: 0 4px 10px rgba(234, 102, 179, 0.4);
+}
+
+    .dropdown {
+      position: relative;
+    }

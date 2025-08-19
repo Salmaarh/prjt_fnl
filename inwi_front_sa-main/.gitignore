@@ -1,0 +1,32 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Angular / Build
+/dist
+/tmp
+/out-tsc
+/.angular/cache
+
+# IDE / éditeurs
+.idea/
+*.iml
+*.hprof
+*.class
+*.exe
+*.zip
+*.rar
+*.pdf
+*.docx
+*.xls
+*.xlsx
+*.png
+*.jpg
+*.jpeg
+*.mhtml
+*.mp4
+
+# OS / System
+.DS_Store
+Thumbs.db

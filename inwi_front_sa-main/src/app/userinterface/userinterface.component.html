@@ -1,0 +1,293 @@
+<!-- userinterface.component.html -->
+ <div class="layout">
+ 
+  
+<div class="user-interface-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <h2>User Management</h2>
+    <button 
+      class="btn btn-primary add-user-btn" 
+      (click)="openAddUserModal()"
+      [disabled]="isLoading">
+      <i class="fas fa-plus"></i> Add New User
+    </button>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <!-- Users Table -->
+  <div *ngIf="!isLoading" class="users-table-container">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.firstName }}</td>
+          <td>{{ user.lastName }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <span class="role-badge" *ngFor="let authority of user.authorities">
+              {{ authority.name }}
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-secondary" (click)="openEditUserModal(user)">Edit</button>
+            <button class="btn btn-sm btn-danger" (click)="openDeleteConfirmModal(user)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="users.length === 0" class="no-users-message">
+      <p>No users found. Click "Add New User" to create your first user.</p>
+    </div>
+  </div>
+
+  <!-- Add User Modal -->
+  <div 
+    *ngIf="showAddUserModal" 
+    class="modal-overlay" 
+    (click)="onModalBackdropClick($event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add New User</h3>
+        <button class="close-btn" (click)="closeAddUserModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form (ngSubmit)="addUser()" #userForm="ngForm">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input 
+              type="text" 
+              id="firstName"
+              [(ngModel)]="newUser.firstName" 
+              name="firstName"
+              class="form-control"
+              required
+              placeholder="Enter first name">
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input 
+              type="text" 
+              id="lastName"
+              [(ngModel)]="newUser.lastName" 
+              name="lastName"
+              class="form-control"
+              required
+              placeholder="Enter last name">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input 
+              type="email" 
+              id="email"
+              [(ngModel)]="newUser.email" 
+              name="email"
+              class="form-control"
+              required
+              placeholder="Enter email address">
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password *</label>
+            <input 
+              type="password" 
+              id="password"
+              [(ngModel)]="newUser.password" 
+              name="password"
+              class="form-control"
+              required
+              placeholder="Enter password">
+          </div>
+
+          <div class="form-group">
+            <label for="role">Role</label>
+            <select 
+              [(ngModel)]="newUser.authorities[0].name" 
+              name="role"
+              class="form-control">
+              <option value="ROLE_USER">User</option>
+              <option value="ROLE_ADMIN">Admin</option>
+              
+            </select>
+          </div>
+
+          <div class="modal-footer">
+            <button 
+              type="button" 
+              class="btn btn-secondary" 
+              (click)="closeAddUserModal()">
+              Cancel
+            </button>
+            <button 
+              type="submit" 
+              class="btn btn-primary"
+              [disabled]="!userForm.form.valid || isLoading">
+              <span *ngIf="isLoading" class="btn-spinner"></span>
+              {{ isLoading ? 'Adding...' : 'Add User' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div 
+    *ngIf="showEditUserModal" 
+    class="modal-overlay" 
+    (click)="onEditModalBackdropClick($event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit User</h3>
+        <button class="close-btn" (click)="closeEditUserModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form (ngSubmit)="updateUser()" #editUserForm="ngForm">
+          <div class="form-group">
+            <label for="editFirstName">First Name *</label>
+            <input 
+              type="text" 
+              id="editFirstName"
+              [(ngModel)]="editUser.firstName" 
+              name="editFirstName"
+              class="form-control"
+              required
+              placeholder="Enter first name">
+          </div>
+
+          <div class="form-group">
+            <label for="editLastName">Last Name *</label>
+            <input 
+              type="text" 
+              id="editLastName"
+              [(ngModel)]="editUser.lastName" 
+              name="editLastName"
+              class="form-control"
+              required
+              placeholder="Enter last name">
+          </div>
+
+          <div class="form-group">
+            <label for="editEmail">Email *</label>
+            <input 
+              type="email" 
+              id="editEmail"
+              [(ngModel)]="editUser.email" 
+              name="editEmail"
+              class="form-control"
+              required
+              placeholder="Enter email address">
+          </div>
+
+          <div class="form-group">
+            <label for="editPassword">New Password (leave blank to keep current)</label>
+            <input 
+              type="password" 
+              id="editPassword"
+              [(ngModel)]="editUser.password" 
+              name="editPassword"
+              class="form-control"
+              placeholder="Enter new password (optional)">
+            <small class="form-text text-muted">Leave empty to keep current password</small>
+          </div>
+
+          <div class="form-group">
+            <label for="editRole">Role</label>
+            <select 
+              [(ngModel)]="editUser.authorities[0].name" 
+              name="editRole"
+              class="form-control">
+              <option value="ROLE_USER">User</option>
+              <option value="ROLE_ADMIN">Admin</option>
+            </select>
+          </div>
+
+          <div class="modal-footer">
+            <button 
+              type="button" 
+              class="btn btn-secondary" 
+              (click)="closeEditUserModal()">
+              Cancel
+            </button>
+            <button 
+              type="submit" 
+              class="btn btn-primary"
+              [disabled]="!editUserForm.form.valid || isLoading">
+              <span *ngIf="isLoading" class="btn-spinner"></span>
+              {{ isLoading ? 'Updating...' : 'Update User' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div 
+    *ngIf="showDeleteConfirmModal" 
+    class="modal-overlay" 
+    (click)="onDeleteModalBackdropClick($event)">
+    <div class="modal-content modal-sm">
+      <div class="modal-header">
+        <h3>Confirm Delete</h3>
+        <button class="close-btn" (click)="closeDeleteConfirmModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="delete-confirmation">
+          <div class="warning-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <p class="delete-message">
+            Are you sure you want to delete user 
+            <strong>{{ userToDelete?.firstName }} {{ userToDelete?.lastName }}</strong>?
+          </p>
+          <p class="delete-warning">
+            This action cannot be undone.
+          </p>
+        </div>
+
+        <div class="modal-footer">
+          <button 
+            type="button" 
+            class="btn btn-secondary" 
+            (click)="closeDeleteConfirmModal()">
+            Cancel
+          </button>
+          <button 
+            type="button" 
+            class="btn btn-danger"
+            (click)="deleteUser()"
+            [disabled]="isLoading">
+            <span *ngIf="isLoading" class="btn-spinner"></span>
+            {{ isLoading ? 'Deleting...' : 'Delete User' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
